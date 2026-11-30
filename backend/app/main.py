@@ -20,16 +20,18 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# Enable Cross-Origin Resource Sharing (CORS) for future web/mobile UI integration
+# Browsers reject Access-Control-Allow-Origin: * together with credentials.
+# Use wildcard without credentials, or an explicit origin list with credentials.
 cors_origins = (
     ["*"]
     if settings.CORS_ORIGINS.strip() == "*"
     else [origin.strip() for origin in settings.CORS_ORIGINS.split(",") if origin.strip()]
 )
+allow_credentials = cors_origins != ["*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
-    allow_credentials=True,
+    allow_credentials=allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )

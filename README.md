@@ -247,8 +247,11 @@ docker compose up --build
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8000` | FastAPI origin (no trailing slash) |
+| `NEXT_PUBLIC_API_BASE_URL` | empty | Leave empty so the browser calls `/backend-api` on the Next.js origin (rewritten to FastAPI). Set a full URL only to talk to FastAPI directly. |
+| `API_PROXY_TARGET` | `http://127.0.0.1:8000` | FastAPI origin used by the Next.js rewrite |
 | `NEXT_PUBLIC_USE_MOCKS` | `false` | `true` skips the network and uses local fixtures |
+
+On Vercel, set **Root Directory** to `frontend` (or keep the root `vercel.json`) and set `API_PROXY_TARGET` to the public FastAPI URL.
 
 ---
 

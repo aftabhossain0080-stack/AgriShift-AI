@@ -5,7 +5,7 @@
  * Components must call these functions, never fetch directly.
  */
 
-import { apiFetch } from "./client";
+import { apiFetch, ApiError } from "./client";
 import { adaptRecommendationResponse } from "./adapters";
 import { getMockRecommendations } from "../mock-data";
 import type { BackendCropRecommendationRequest, BackendCropRecommendationResponse } from "./schema";
@@ -45,7 +45,7 @@ export async function generateRecommendations(
   // Try primary endpoint first, then legacy path
   const CANDIDATE_PATHS = [
     `${RECO_PREFIX}/agriculture/recommendations`,
-    `${RECO_PREFIX}/recommendations/generate`,
+    "/agriculture/recommendations",
   ];
 
   let lastError: unknown = null;
@@ -55,13 +55,13 @@ export async function generateRecommendations(
       const raw = await apiFetch<BackendCropRecommendationResponse>(path, {
         method: "POST",
         body: JSON.stringify(payload),
+        timeout: 60_000,
+        retries: 1,
       });
       return adaptRecommendationResponse(raw, input);
     } catch (err) {
       lastError = err;
-      // If 404, try next candidate path
-      const isNotFound =
-        err instanceof Error && err.message.includes("404");
+      const isNotFound = err instanceof ApiError && err.status === 404;
       if (!isNotFound) break;
     }
   }

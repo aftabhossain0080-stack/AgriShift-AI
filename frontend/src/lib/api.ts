@@ -12,11 +12,11 @@ import {
   MOCK_IRRIGATION_SUMMARY,
   MOCK_RISKS
 } from "./mock-data";
+import { getApiBaseUrl } from "./api/client";
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_BASE_URL = getApiBaseUrl();
 
-const REQUEST_TIMEOUT_MS = 10000;
+const REQUEST_TIMEOUT_MS = 60000;
 
 function mapSuitabilityToViability(category?: string, score?: number): CropViability {
   if (category) {
@@ -225,8 +225,8 @@ export async function fetchRecommendations(
   };
 
   const candidateEndpoints = [
-    `${API_BASE_URL}/api/v1/recommendations/generate`,
-    `${API_BASE_URL}/api/v1/agriculture/recommendations`
+    `${API_BASE_URL}/api/v1/agriculture/recommendations`,
+    `${API_BASE_URL}/api/v1/recommendations/generate`
   ];
 
   try {

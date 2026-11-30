@@ -2,7 +2,7 @@
 
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 import { FarmerProfileInput, RecommendationResponse } from "../lib/types";
-import { fetchRecommendations } from "../lib/api";
+import { generateRecommendations } from "../lib/api/recommendations";
 
 export function isFarmerProfileValid(input: FarmerProfileInput | null): boolean {
   if (!input) return false;
@@ -54,7 +54,7 @@ export function useRecommendations(
       if (!input) {
         throw new Error("Farmer profile input is required to fetch recommendations.");
       }
-      return fetchRecommendations(input);
+      return generateRecommendations(input);
     },
     enabled: isEnabled,
     staleTime: 5 * 60 * 1000,

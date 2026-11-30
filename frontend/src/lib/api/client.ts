@@ -9,8 +9,24 @@
  * - JSON Content-Type and Accept headers on every request
  */
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+/**
+ * Resolve the FastAPI origin.
+ * Prefer NEXT_PUBLIC_API_BASE_URL (or legacy NEXT_PUBLIC_API_URL).
+ * When unset, call same-origin `/backend-api`, which Next.js rewrites to FastAPI.
+ */
+export function getApiBaseUrl(): string {
+  const explicit = (
+    process.env.NEXT_PUBLIC_API_BASE_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    ""
+  ).trim();
+  if (explicit) {
+    return explicit.replace(/\/$/, "");
+  }
+  return "/backend-api";
+}
+
+const BASE_URL = getApiBaseUrl();
 
 const DEFAULT_TIMEOUT_MS = 10_000;
 const MAX_RETRIES = 2;
