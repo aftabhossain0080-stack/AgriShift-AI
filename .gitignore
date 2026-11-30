@@ -1,17 +1,18 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.js
 .yarn/install-state.gz
 
 # testing
 /coverage
+frontend/coverage/
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 
 # production
 /build
@@ -39,8 +40,8 @@ next-env.d.ts
 /AgriShift-AI/
 
 # test reports & intermediate artifacts
-/playwright-report/
-/test-results/
+playwright-report/
+test-results/
 screenshot-*.png
 
 # Byte-compiled / optimized / DLL files
@@ -97,3 +98,5 @@ htmlcov/
 # Data files & cache
 data/*
 !data/.gitkeep
+backend/data/*
+!backend/data/.gitkeep

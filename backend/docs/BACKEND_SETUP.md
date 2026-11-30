@@ -9,9 +9,9 @@
 ## 1. Quick Start Guide (Windows)
 
 ### Step 1: Clone or Navigate to Project Directory
-Open PowerShell and change directory into the project root:
+Open PowerShell and change directory into the backend folder:
 ```powershell
-cd "c:\Users\Aftab Hossain\Desktop\Agrishhift AI"
+cd backend
 ```
 
 ### Step 2: Create & Activate Virtual Environment

@@ -3,7 +3,7 @@ version: "3.8"
 services:
   backend:
     build:
-      context: ./AgriShift-AI
+      context: ./backend
       dockerfile: Dockerfile
     container_name: agrishift-backend
     ports:
@@ -27,7 +27,7 @@ services:
 
   frontend:
     build:
-      context: .
+      context: ./frontend
       dockerfile: Dockerfile
     container_name: agrishift-frontend
     ports:
